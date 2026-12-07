@@ -24,14 +24,14 @@
     </parent>
     <groupId>io.github.p-nickzhang-q</groupId>
     <artifactId>zh-tools</artifactId>
-    <version>0.0.7</version>
+    <version>0.0.8-rc1</version>
     <packaging>pom</packaging>
 
     <distributionManagement>
         <repository>
             <id>local-repo-release</id>
             <name>GitHub Release</name>
-            <url>file:/home/dev/java-tools/maven-repo/</url>
+            <url>file://${maven.multiModuleProjectDirectory}/maven-repo/</url>
         </repository>
     </distributionManagement>
 
@@ -93,42 +93,42 @@
             <dependency>
                 <groupId>io.github.p-nickzhang-q</groupId>
                 <artifactId>zh-tools-common</artifactId>
-                <version>0.1.1</version>
+                <version>0.1.2-rc1</version>
             </dependency>
             <dependency>
                 <groupId>io.github.p-nickzhang-q</groupId>
                 <artifactId>zh-tools-jpa</artifactId>
-                <version>0.0.7</version>
+                <version>0.0.8-rc1</version>
             </dependency>
             <dependency>
                 <groupId>io.github.p-nickzhang-q</groupId>
                 <artifactId>zh-tools-excel</artifactId>
-                <version>0.0.7</version>
+                <version>0.0.8-rc1</version>
             </dependency>
             <dependency>
                 <groupId>io.github.p-nickzhang-q</groupId>
                 <artifactId>zh-tools-word</artifactId>
-                <version>0.0.7</version>
+                <version>0.0.8-rc1</version>
             </dependency>
             <dependency>
                 <groupId>io.github.p-nickzhang-q</groupId>
                 <artifactId>zh-tools-pdf</artifactId>
-                <version>0.0.7</version>
+                <version>0.0.8-rc1</version>
             </dependency>
             <dependency>
                 <groupId>io.github.p-nickzhang-q</groupId>
                 <artifactId>zh-tools-mybatisplus</artifactId>
-                <version>0.1.2</version>
+                <version>0.1.3-rc1</version>
             </dependency>
             <dependency>
                 <groupId>io.github.p-nickzhang-q</groupId>
                 <artifactId>map-to-sql</artifactId>
-                <version>0.0.8</version>
+                <version>0.0.9-rc1</version>
             </dependency>
             <dependency>
                 <groupId>io.github.p-nickzhang-q</groupId>
                 <artifactId>zh-tools-services</artifactId>
-                <version>1.0.1</version>
+                <version>1.0.2-rc1</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -188,6 +188,19 @@
                             <sourceDirs>
                                 <source>src/main/java</source>
                                 <source>target/generated-sources/annotations</source>
+                            </sourceDirs>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>test-compile</id>
+                        <phase>process-test-sources</phase>
+                        <goals>
+                            <goal>test-compile</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirs>
+                                <source>src/test/java</source>
+                                <source>src/test/kotlin</source>
                             </sourceDirs>
                         </configuration>
                     </execution>

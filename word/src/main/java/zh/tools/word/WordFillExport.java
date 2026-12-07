@@ -59,18 +59,30 @@ public interface WordFillExport {
 
     default XWPFDocument run(InputStream resourceAsStream, OutputStream outputStream) throws IOException {
         XWPFDocument xwpfDocument = new XWPFDocument(resourceAsStream);
-        Map<String, Object> newMap = getNewValMap(data(),
-                true);
+        try {
+            Map<String, Object> newMap = getNewValMap(data(),
+                    true);
 
-        List<XWPFParagraph> parasList = xwpfDocument.getParagraphs();
-        replaceInAllParagraphs(parasList,
-                newMap);
-        List<XWPFTable> tables = xwpfDocument.getTables();
-        replaceInTables(tables,
-                newMap);
-        xwpfDocument.write(outputStream);
-        outputStream.close();
-        return xwpfDocument;
+            List<XWPFParagraph> parasList = xwpfDocument.getParagraphs();
+            replaceInAllParagraphs(parasList,
+                    newMap);
+            List<XWPFTable> tables = xwpfDocument.getTables();
+            replaceInTables(tables,
+                    newMap);
+            xwpfDocument.write(outputStream);
+            outputStream.close();
+            // Successful callers own the returned document and must close it.
+            return xwpfDocument;
+        } catch (IOException | RuntimeException | Error failure) {
+            try {
+                xwpfDocument.close();
+            } catch (IOException | RuntimeException | Error closeFailure) {
+                if (failure != closeFailure) {
+                    failure.addSuppressed(closeFailure);
+                }
+            }
+            throw failure;
+        }
     }
 
     default Map<String, Object> getNewValMap(Map<String, Object> map, boolean valueProcess) {

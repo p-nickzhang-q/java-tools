@@ -31,9 +31,7 @@ public class Util {
 
     public static String readPdf(InputStream inputStream) {
         StringBuilder content = new StringBuilder();
-        try {
-            // 读取文本内容
-            PDDocument document = PDDocument.load(inputStream);
+        try (PDDocument document = PDDocument.load(inputStream)) {
             // 获取页码
             int pages = document.getNumberOfPages();
             PDFTextStripper stripper = new PDFTextStripper();
@@ -42,7 +40,6 @@ public class Util {
             stripper.setStartPage(1);
             stripper.setEndPage(pages);
             content.append(stripper.getText(document));
-            document.close();
         } catch (Exception e) {
             Console.error(e);
         }

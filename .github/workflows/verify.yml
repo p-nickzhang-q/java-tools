@@ -1,0 +1,45 @@
+name: Compatibility And Library Tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: Trusted Git commit/tag for strict JVM signature comparison
+        required: true
+        default: 431b0e68a01b790a77a9e6bb862cc8e8ef7ee51b
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASELINE: ${{ inputs.baseline || '431b0e68a01b790a77a9e6bb862cc8e8ef7ee51b' }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test Verification Gates
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Check Build, JVM Signatures, Bytecode And Tests
+        run: python3 scripts/verify.py --baseline "$BASELINE"
+      - name: Upload Verification Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-reports
+          path: target/verification/
+          if-no-files-found: ignore

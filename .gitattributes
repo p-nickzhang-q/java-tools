@@ -1,0 +1,2 @@
+# Maven checksums require byte-for-byte preservation, including deployed POMs.
+maven-repo/** -text whitespace=cr-at-eol

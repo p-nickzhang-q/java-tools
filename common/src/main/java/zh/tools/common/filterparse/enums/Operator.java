@@ -5,8 +5,9 @@ import lombok.Getter;
 import zh.tools.common.filterparse.ParseStrategy;
 import zh.tools.common.filterparse.filterparse.*;
 
-import java.util.Arrays;
-import java.util.Objects;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 
 @Getter
@@ -28,6 +29,17 @@ public enum Operator {
     private String operator;
     private Class<?> parseClass;
 
+    private static final Map<String, Operator> OPERATORS_BY_TOKEN = createOperatorLookup();
+
+    private static Map<String, Operator> createOperatorLookup() {
+        Map<String, Operator> operators = new HashMap<>();
+        for (Operator value : values()) {
+            // Keep first-match semantics, including null resolving to Fuzzy.
+            operators.putIfAbsent(value.getOperator(), value);
+        }
+        return Collections.unmodifiableMap(operators);
+    }
+
     Operator(String operator) {
         this.operator = operator;
     }
@@ -42,11 +54,7 @@ public enum Operator {
     }
 
     public static Optional<Operator> getByOperator(String operator) {
-        return Arrays
-                .stream(Operator.values())
-                .filter(specOperator -> Objects.equals(specOperator.getOperator(),
-                        operator))
-                .findFirst();
+        return Optional.ofNullable(OPERATORS_BY_TOKEN.get(operator));
     }
 
     public void getParseInstanceAndParse(String key, Object childValue, ParseStrategy parseStrategy) {

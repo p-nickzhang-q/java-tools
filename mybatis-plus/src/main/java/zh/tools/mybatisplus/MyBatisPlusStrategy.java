@@ -5,11 +5,10 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import lombok.Getter;
 import zh.tools.common.filterparse.ParseStrategy;
 import zh.tools.common.filterparse.enums.Operator;
+import zh.tools.common.name.NameUtil;
 
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 @Getter
 public class MyBatisPlusStrategy implements ParseStrategy {
@@ -20,16 +19,7 @@ public class MyBatisPlusStrategy implements ParseStrategy {
     }
 
     public static String humpToUnderline(String key) {
-        String regex = "([A-Z])";
-        Matcher matcher = Pattern
-                .compile(regex)
-                .matcher(key);
-        while (matcher.find()) {
-            String target = matcher.group();
-            key = key.replaceAll(target,
-                    "_" + target.toLowerCase());
-        }
-        return key;
+        return NameUtil.humpToUnderline(key);
     }
 
     @Override

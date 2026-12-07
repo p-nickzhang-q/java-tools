@@ -6,9 +6,9 @@
     <parent>
         <groupId>io.github.p-nickzhang-q</groupId>
         <artifactId>zh-tools</artifactId>
-        <version>0.0.7</version>
+        <version>0.0.8-rc1</version>
     </parent>
 
     <artifactId>map-to-sql</artifactId>
-    <version>0.0.8</version>
+    <version>0.0.9-rc1</version>
 </project>

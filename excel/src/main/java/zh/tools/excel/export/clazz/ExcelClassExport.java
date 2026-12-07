@@ -2,12 +2,12 @@ package zh.tools.excel.export.clazz;
 
 import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.support.ExcelTypeEnum;
+import zh.tools.excel.Util;
 
 import javax.servlet.ServletOutputStream;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
-import java.net.URLEncoder;
 import java.util.List;
 
 public interface ExcelClassExport {
@@ -25,8 +25,6 @@ public interface ExcelClassExport {
     List<?> contentData();
 
     default void setRes(HttpServletResponse response, String fileName) throws UnsupportedEncodingException {
-        response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-        fileName = URLEncoder.encode(fileName, "UTF-8").replaceAll("\\+", "%20");
-        response.setHeader("Content-disposition", "attachment;filename*=utf-8''" + fileName + ".xlsx");
+        Util.setRes(response, fileName);
     }
 }

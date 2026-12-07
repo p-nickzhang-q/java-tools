@@ -17,20 +17,20 @@ public interface ExcelMultiClassExport {
     /*LinkedHashMap有顺序的,这样可以按照添加顺序执行*/
     default void run(HttpServletResponse response, LinkedHashMap<String, MultiSheetConfig> head, String fileName) throws IOException {
         Util.setRes(response, fileName);
-        ExcelWriter excelWriter = EasyExcel.write(response.getOutputStream()).build();
-        List<String> sheetNames = new ArrayList<>(head.keySet());
-        for (Map.Entry<String, MultiSheetConfig> entry : head.entrySet()) {
-            String sheetName = entry.getKey();
-            MultiSheetConfig config = entry.getValue();
-            int sheetIndex = sheetNames.indexOf(sheetName);
-            ExcelWriterSheetBuilder excelWriterSheetBuilder = EasyExcel.writerSheet(sheetIndex, sheetName);
-            if (config.getMergeWriteHandler() != null) {
-                excelWriterSheetBuilder.registerWriteHandler(config.getMergeWriteHandler());
+        try (ExcelWriter excelWriter = EasyExcel.write(response.getOutputStream()).build()) {
+            List<String> sheetNames = new ArrayList<>(head.keySet());
+            for (Map.Entry<String, MultiSheetConfig> entry : head.entrySet()) {
+                String sheetName = entry.getKey();
+                MultiSheetConfig config = entry.getValue();
+                int sheetIndex = sheetNames.indexOf(sheetName);
+                ExcelWriterSheetBuilder excelWriterSheetBuilder = EasyExcel.writerSheet(sheetIndex, sheetName);
+                if (config.getMergeWriteHandler() != null) {
+                    excelWriterSheetBuilder.registerWriteHandler(config.getMergeWriteHandler());
+                }
+                WriteSheet sheet = excelWriterSheetBuilder.head(config.getAClass()).build();
+                excelWriter.write(config.getContent().get(), sheet);
             }
-            WriteSheet sheet = excelWriterSheetBuilder.head(config.getAClass()).build();
-            excelWriter.write(config.getContent().get(), sheet);
         }
-        excelWriter.finish();
     }
 
 }
