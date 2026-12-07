@@ -2,4 +2,11 @@
 target/
 *.iml
 /sqlite
-diff_output.txt
+
+# Keep only this project's deployed artifacts, not third-party Maven caches.
+/maven-repo/*
+!/maven-repo/io/
+/maven-repo/io/*
+!/maven-repo/io/github/
+/maven-repo/io/github/*
+!/maven-repo/io/github/p-nickzhang-q/
